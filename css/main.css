@@ -1,1 +1,192 @@
 /* Place CSS styles here */
+*{
+  box-sizing:border-box
+}
+
+/* Colors */
+:root {
+  --primary-color: #28311c;
+  --secondary-color: #fdd0b5;
+  --accent-color: #cd502e;
+  --text-color: #1d2a19;
+}
+
+html {
+  scroll-behavior:smooth
+}
+
+.antic-didone-regular {
+  font-family: "Antic Didone", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  background-color: var(--primary-color);
+  margin: 0;
+}
+
+.titlehero {
+  background-image: url('../img/NavBack.png');
+  background-size: cover;
+  background-position: center; 
+  background-repeat: no-repeat;
+  max-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.navbar {
+ width: 100%;
+ justify-content: center;
+}
+
+.navbar .nav-links {
+  justify-content: center;
+  margin: 0;
+}
+
+.logo-img {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  max-width: 315px;
+}
+
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 30px 16px;
+  color: var(--text-color);
+  text-decoration: bold;
+  font-size: 25px;
+  font-family:'Antic Didone', serif;
+  text-transform: uppercase;
+  transition: all ease-in-out 100ms;
+}
+
+.nav-links a:hover {
+  background-color: var(--secondary-color);
+  color: var(--accent-color);
+}
+
+.nav-links {
+  padding: 10px 18px;
+  margin-left: 16px;
+  border: none;
+}
+
+.footer {
+    background-image: url('../img/NavBack.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    justify-content: center;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  width: 34px;
+}
+
+.hamburger .bar {
+  flex-basis: 100%;
+  height: 4px;
+  background-color: var(--text-color);
+  margin: 3px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    nav {
+      flex-wrap: wrap;
+    }
+
+    .hamburger {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      height: 90px;
+    }
+
+    .nav-links {
+      display: none;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li {
+      flex-basis: 100%;
+    }
+
+    .nav-links a {
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .nav-links {
+      padding: 30px 16px;
+      margin-left: 0;
+      border: none;
+      border-radius: 0;
+      margin-bottom: 20px;
+    }
+
+
+    .logo h3 {
+      margin-left: 10px;
+      color: var(--accent-color);
+      text-decoration: none;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: clamp(1.25rem, 2vw + 0.75rem, 2rem);
+      margin-bottom: 0;
+      padding-bottom: 0;
+     }
+
+     h4 {
+      margin-left: 10px;
+      color: var(--text-color);
+      text-decoration: none;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: clamp(1rem, 1.5vw + 0.50rem, 1rem);
+      padding-top:4px;
+      margin-top: 0;
+     }
+}
+
