@@ -23,9 +23,7 @@ html {
 }
 
 .line {
-  height: 8px;
-  background-color: var(--secondary-color);
-  width: 100%;
+  display: none;
 }
 
 body {
@@ -198,9 +196,8 @@ nav {
 }
 
 main {
-  margin: 20px;
+  margin: 0 clamp(24px, 5vw, 72px);
   padding: 0;
-
 }
 
 .norman-window {
@@ -218,8 +215,9 @@ main {
 }
 
 .infoblock-1 {
-  margin: 0 20px;
+  margin: 0;
   background-color: var(--tertiary-color0);
+  padding: 40px;
 }
 
 p {
@@ -327,5 +325,150 @@ p {
   .about-image {
     left: 22%;
     width: 56%;
+  }
+}
+
+.work-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 40px;
+}
+
+.work-filter {
+  padding: 8px 14px;
+  border: 1px solid var(--text-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.work-filter[aria-pressed="true"] {
+  background-color: var(--text-color);
+  color: var(--tertiary-color0);
+}
+
+.work-filter:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.work-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  min-width: 0;
+  text-align: center;
+  color: var(--accent-color);
+  font-family: 'Antic Didone', serif;
+  background-color: var(--secondary-color);
+}
+
+.work-item a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.work-item p,
+.work-item h4 {
+  color: var(--accent-color);
+}
+
+.work-item h3 {
+  margin: 8px 0 4px;
+}
+
+.work-item h4 {
+  margin: 0 0 4px;
+}
+
+.work-item p {
+  margin: 0;
+}
+
+.work-item[hidden] {
+  display: none;
+}
+
+.work-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: var(--tertiary-color0);
+}
+
+.lb-cancel,
+.lb-nav a.lb-prev,
+.lb-nav a.lb-next,
+.lb-data .lb-close {
+  background-image: none;
+}
+
+.lb-nav a.lb-prev,
+.lb-nav a.lb-next {
+  position: relative;
+  opacity: 0.7;
+}
+
+.lb-nav a.lb-prev::after,
+.lb-nav a.lb-next::after {
+  position: absolute;
+  top: 50%;
+  color: white;
+  font-size: 42px;
+  line-height: 1;
+  text-shadow: 0 1px 3px black;
+  transform: translateY(-50%);
+}
+
+.lb-nav a.lb-prev::after {
+  left: 12px;
+  content: "\2039";
+}
+
+.lb-nav a.lb-next::after {
+  right: 12px;
+  content: "\203A";
+}
+
+.lb-data .lb-close {
+  position: relative;
+  color: transparent;
+}
+
+.lb-data .lb-close::after {
+  position: absolute;
+  inset: 0;
+  color: white;
+  content: "\00D7";
+  font-size: 26px;
+  line-height: 30px;
+  text-align: center;
+}
+
+.lightbox-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .work-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .work-container {
+    grid-template-columns: 1fr;
   }
 }

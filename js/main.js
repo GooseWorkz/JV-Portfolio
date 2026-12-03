@@ -28,3 +28,32 @@ if (carousel) {
     autoplaySpeed: 2000,
   });
 }
+
+const workFilters = document.querySelector('.work-filters');
+if (workFilters) {
+  const filterButtons = workFilters.querySelectorAll('button[data-filter]');
+  const workItems = document.querySelectorAll('.work-container .work-item');
+  const normalizeMedium = (medium) => medium
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedFilters = button.dataset.filter.split(',').map(normalizeMedium);
+
+      workItems.forEach((item) => {
+        const itemMedia = item.dataset.medium
+          .split(',')
+          .map(normalizeMedium);
+        item.hidden = !selectedFilters.includes('all')
+          && !itemMedia.some((medium) => selectedFilters.includes(medium));
+      });
+
+      filterButtons.forEach((filterButton) => {
+        filterButton.setAttribute('aria-pressed', String(filterButton === button));
+      });
+    });
+  });
+}
