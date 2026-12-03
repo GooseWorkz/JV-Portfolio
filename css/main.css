@@ -23,7 +23,9 @@ html {
 }
 
 .line {
-  display: none;
+  height: 5px;
+  background-color: var(--secondary-color);
+  width: 100%;
 }
 
 body {
@@ -469,6 +471,47 @@ p {
 
 @media (max-width: 500px) {
   .work-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+#drawing {
+  width: 100%;
+  max-width: 600px;
+  height: 300px;
+  border: 1px solid var(--accent-color);
+  touch-action: none;
+  display: block;
+  margin-bottom: 10px;
+  background-color:#ffffff
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  font-family: 'Antic Didone', serif;
+}
+
+.form-container form {
+  width: 100%;
+}
+
+.form-container label {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .contact-content {
     grid-template-columns: 1fr;
   }
 }

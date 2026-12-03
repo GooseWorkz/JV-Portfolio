@@ -57,3 +57,65 @@ if (workFilters) {
     });
   });
 }
+
+const canvas = document.querySelector("#drawing");
+const ctx = canvas.getContext("2d");
+const form = document.querySelector("#contact-form");
+const colorPicker = document.querySelector("#pen-color");
+const lineWeight = document.querySelector("#line-weight");
+const lineWeightValue = document.querySelector("#line-weight-value");
+let drawing = false;
+
+ctx.lineWidth = Number(lineWeight.value);
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+function position(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: (event.clientX - rect.left) * canvas.width / rect.width,
+    y: (event.clientY - rect.top) * canvas.height / rect.height,
+  };
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  drawing = true;
+  canvas.setPointerCapture(event.pointerId);
+
+  const { x, y } = position(event);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+});
+
+canvas.addEventListener("pointermove", (event) => {
+  if (!drawing) return;
+
+  ctx.strokeStyle = colorPicker.value;
+  ctx.lineWidth = Number(lineWeight.value);
+
+  const { x, y } = position(event);
+  ctx.lineTo(x, y);
+  ctx.stroke();
+});
+
+function stopDrawing() {
+  drawing = false;
+  ctx.closePath();
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+lineWeight.addEventListener("input", () => {
+  lineWeightValue.textContent = lineWeight.value;
+});
+
+document.querySelector("#clear-drawing").addEventListener("click", () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+form.addEventListener("submit", () => {
+  document.querySelector("#drawing-data").value =
+    canvas.toDataURL("image/png");
+});
