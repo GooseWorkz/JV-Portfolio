@@ -15,4 +15,16 @@ hamburger.addEventListener('click', () => {
     }
  });
 
- 
+const carousel = document.querySelector('.carousel-imgs');
+if (carousel) {
+  if (!window.jQuery || !window.jQuery.fn.slick) {
+    throw new Error('Carousel requires jQuery and Slick to be loaded first.');
+  }
+
+  window.jQuery(carousel).slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2000,
+  });
+}

@@ -7,6 +7,7 @@
 :root {
   --primary-color: #28311c;
   --secondary-color: #fdd0b5;
+  --tertiary-color0: #fff3e0;
   --accent-color: #cd502e;
   --text-color: #1d2a19;
 }
@@ -19,6 +20,12 @@ html {
   font-family: "Antic Didone", serif;
   font-weight: 400;
   font-style: normal;
+}
+
+.line {
+  height: 8px;
+  background-color: var(--secondary-color);
+  width: 100%;
 }
 
 body {
@@ -137,7 +144,7 @@ nav {
       flex-wrap: wrap;
     }
 
-    .logo {
+    .logo-img {
       height: 90px;
     }
 
@@ -190,3 +197,135 @@ nav {
      }
 }
 
+main {
+  margin: 20px;
+  padding: 0;
+
+}
+
+.norman-window {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px 9999px 0 0;
+}
+
+.about-art {
+  position: relative;
+  flex: 0 0 48%;
+  max-width: 520px;
+  height: clamp(320px, 38vw, 440px);
+  align-self: center;
+}
+
+.infoblock-1 {
+  margin: 0 20px;
+  background-color: var(--tertiary-color0);
+}
+
+p {
+  font-family: 'Antic Didone', serif;
+  line-height: 1.5;
+  color: var(--text-color);
+  font-size: clamp(1rem, 1.5vw + 0.50rem, 1.25rem);
+}
+
+.about-desc {
+  text-decoration: solid;
+}
+
+.quote {
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.5vw + 0.50rem, 1.25rem);
+  margin-top: 1rem;
+  text-decoration: bold;
+}
+
+.about-page .titlehero {
+  padding-bottom: 0;
+}
+
+.about-page main {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.norman-window--large {
+  left: 0;
+  z-index: 1;
+  width: 58%;
+  height: 100%;
+  background-color: var(--text-color);
+}
+
+.norman-window--small {
+  right: 8%;
+  z-index: 2;
+  width: 46%;
+  height: 90%;
+  background-color: var(--secondary-color);
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-image {
+  position: absolute;
+  bottom: 0;
+  left: 22%;
+  z-index: 3;
+  width: 56%;
+  height: 84%;
+  overflow: hidden;
+  border-radius: 9999px 9999px 0 0;
+}
+
+.about-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.about-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel {
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.carousel-imgs .slick-slide {
+  padding: 0 8px;
+}
+
+.carousel-imgs img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 35vw, 420px);
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-art {
+    flex: none;
+    width: 100%;
+    height: clamp(280px, 78vw, 400px);
+  }
+
+  .about-image {
+    left: 22%;
+    width: 56%;
+  }
+}
